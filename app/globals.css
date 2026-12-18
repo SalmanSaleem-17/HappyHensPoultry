@@ -7,6 +7,7 @@
   --background: #f5f0e3;
   --surface: #fdfaf2;
   --surface-2: #ebe4d1;
+  --field: #ffffff;
   --foreground: #1a1410;
   --muted: #756a5a;
   --subtle: #aea58f;
@@ -28,6 +29,7 @@
   --background: #0e1b16;
   --surface: #16261f;
   --surface-2: #1d3028;
+  --field: #0e1b16;
   --foreground: #f6f1e7;
   --muted: #9eaaa3;
   --subtle: #6a7770;
@@ -47,6 +49,7 @@
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-field: var(--field);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);

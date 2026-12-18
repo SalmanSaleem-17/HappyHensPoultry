@@ -25,7 +25,7 @@ export const CONTACT_RECIPIENTS = [
  */
 const FROM =
   process.env.RESEND_FROM ??
-  "Happy Hens Poultry <website@happyhenspoultry.com>";
+  "Happy Hens Poultry Farm <website@happyhenspoultry.com>";
 
 const SITE_URL = "https://happyhenspoultry.com";
 
@@ -128,12 +128,12 @@ function summaryCard(product: string, deliveryDate: string, payment: string) {
         <td bgcolor="${C.msgBg}" style="background:${C.msgBg};border-radius:8px;padding:16px 18px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
             <tr>
-              <td style="${head}">Product</td>
+              <td style="${head}">Order</td>
               <td style="${head}">Delivery date</td>
               <td style="${head}">Payment</td>
             </tr>
             <tr>
-              <td style="${val}">${product}</td>
+              <td style="${val}width:50%;">${product}</td>
               <td style="${val}">${deliveryDate}</td>
               <td style="${val}">${payment}</td>
             </tr>
@@ -178,7 +178,7 @@ const POWERED_BY = `
     </tr>
   </table>`;
 
-const CUSTOMER_FOOTER = `Happy Hens Poultry · Office: ${CONTACT.address.join(" ")} · Farm: ${CONTACT.farm.join(" ")}<br>
+const CUSTOMER_FOOTER = `Happy Hens Poultry Farm · Office: ${CONTACT.address.join(" ")} · Farm: ${CONTACT.farm.join(" ")}<br>
   <a href="mailto:${CONTACT.email}" style="${link}">${CONTACT.email}</a> · ${CONTACT.phone1}`;
 
 /** Shared outer shell: header band, white body sections, soft footer. */
@@ -221,7 +221,7 @@ function shell(opts: {
             <td bgcolor="${C.header}" style="background:${C.header};border-radius:12px 12px 0 0;padding:28px 32px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="font-family:${FONT};font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:${C.headerSoft};font-weight:600;">Happy Hens Poultry</td>
+                  <td style="font-family:${FONT};font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:${C.headerSoft};font-weight:600;">Happy Hens Poultry Farm</td>
                 </tr>
                 <tr>
                   <td style="padding-top:10px;font-family:${FONT};font-size:24px;line-height:1.25;font-weight:700;color:#ffffff;">${opts.title}</td>
@@ -304,7 +304,7 @@ function buildTeamHtml(e: ContactEnquiry, ctx: OrderCtx) {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ${C.border};">
           ${detailRow("Name", name)}
           ${detailRow("Telephone", `<a href="tel:${tel}" style="${link}">${phone}</a>`)}
-          ${detailRow("Email", `<a href="mailto:${email}" style="${link}">${email}</a>`)}
+          ${detailRow("Email", email ? `<a href="mailto:${email}" style="${link}">${email}</a>` : "Not given")}
           ${detailRow("City", city)}
           ${detailRow("Address", address, true)}
         </table>`,
@@ -317,13 +317,15 @@ function buildTeamHtml(e: ContactEnquiry, ctx: OrderCtx) {
       isBank && ctx.verifyUrl
         ? button(ctx.verifyUrl, "✓ Verify payment", true)
         : "",
-      button(`mailto:${email}`, "Reply by email", !(isBank && ctx.verifyUrl)),
-      button(`tel:${tel}`, "Call"),
+      email
+        ? button(`mailto:${email}`, "Reply by email", !(isBank && ctx.verifyUrl))
+        : "",
+      button(`tel:${tel}`, "Call", !email && !(isBank && ctx.verifyUrl)),
       wa ? button(`https://wa.me/${wa}`, "WhatsApp") : "",
     ].join(""),
     footer: `Sent automatically by the order form at
       <a href="${SITE_URL}" style="${link}">happyhenspoultry.com</a>.
-      Replying to this email goes straight to ${name}.`,
+      ${email ? `Replying to this email goes straight to ${name}.` : `${name} did not give an email address, so call or WhatsApp them.`}`,
   });
 }
 
@@ -339,13 +341,13 @@ function buildTeamText(e: ContactEnquiry, ctx: OrderCtx) {
     "New order request",
     `Order ${ctx.ref} · Received ${ctx.receivedAt} (PKT)`,
     "",
-    `Product:       ${e.product}`,
+    `Order:         ${e.product}`,
     `Delivery date: ${formatDeliveryDate(e.deliveryDate)}`,
     `Payment:       ${paymentLine}`,
     "",
     `Name:      ${e.name}`,
     `Telephone: ${e.phone}`,
-    `Email:     ${e.email}`,
+    `Email:     ${e.email || "not given"}`,
     `City:      ${e.city}`,
     `Address:   ${e.address}`,
     "",
@@ -361,7 +363,9 @@ function buildTeamText(e: ContactEnquiry, ctx: OrderCtx) {
       : []),
     "--",
     `Sent automatically by the order form at ${SITE_URL}.`,
-    `Reply to this email to respond directly to ${e.name}.`,
+    e.email
+      ? `Reply to this email to respond directly to ${e.name}.`
+      : `${e.name} did not give an email address. Call or WhatsApp them.`,
     `Powered by ${COMPANY}.`,
   ].join("\n");
 }
@@ -470,7 +474,7 @@ function buildCustomerText(e: ContactEnquiry, ctx: OrderCtx) {
     "We've received your order request. Our team will confirm availability,",
     "pricing and your delivery slot within one business day, by phone or email.",
     "",
-    `Product:       ${e.product}`,
+    `Order:         ${e.product}`,
     `Delivery date: ${formatDeliveryDate(e.deliveryDate)}`,
     `Payment:       ${e.payment}`,
     "",
@@ -487,7 +491,7 @@ function buildCustomerText(e: ContactEnquiry, ctx: OrderCtx) {
     CONTACT.whatsapp,
     "",
     "--",
-    `Happy Hens Poultry · Office: ${CONTACT.address.join(" ")} · Farm: ${CONTACT.farm.join(" ")}`,
+    `Happy Hens Poultry Farm · Office: ${CONTACT.address.join(" ")} · Farm: ${CONTACT.farm.join(" ")}`,
     `${CONTACT.email} · ${CONTACT.phone1}`,
     SITE_URL,
     `Powered by ${COMPANY}.`,
@@ -554,7 +558,7 @@ function buildVerifiedText(p: OrderTokenPayload, verifiedAt: string) {
     `Hi ${p.name}, thank you. We've verified your bank transfer and your order`,
     `is now confirmed. We'll deliver on ${formatDeliveryDate(p.deliveryDate)}.`,
     "",
-    `Product:       ${p.product}`,
+    `Order:         ${p.product}`,
     `Delivery date: ${formatDeliveryDate(p.deliveryDate)}`,
     "Payment:       Bank transfer (paid)",
     "",
@@ -567,7 +571,7 @@ function buildVerifiedText(p: OrderTokenPayload, verifiedAt: string) {
     CONTACT.whatsapp,
     "",
     "--",
-    `Happy Hens Poultry · Office: ${CONTACT.address.join(" ")} · Farm: ${CONTACT.farm.join(" ")}`,
+    `Happy Hens Poultry Farm · Office: ${CONTACT.address.join(" ")} · Farm: ${CONTACT.farm.join(" ")}`,
     `${CONTACT.email} · ${CONTACT.phone1}`,
     SITE_URL,
     `Powered by ${COMPANY}.`,
@@ -609,7 +613,7 @@ function buildVerifiedTeamHtml(p: OrderTokenPayload, verifiedAt: string) {
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ${C.border};">
           ${detailRow("Name", name)}
           ${detailRow("Telephone", `<a href="tel:${tel}" style="${link}">${phone}</a>`)}
-          ${detailRow("Email", `<a href="mailto:${email}" style="${link}">${email}</a>`)}
+          ${detailRow("Email", email ? `<a href="mailto:${email}" style="${link}">${email}</a>` : "Not given")}
           ${detailRow("City", city)}
           ${detailRow("Address", address, true)}
         </table>`,
@@ -617,7 +621,7 @@ function buildVerifiedTeamHtml(p: OrderTokenPayload, verifiedAt: string) {
     buttons: [
       wa ? button(`https://wa.me/${wa}`, "WhatsApp customer", true) : "",
       button(`tel:${tel}`, "Call"),
-      button(`mailto:${email}`, "Email"),
+      email ? button(`mailto:${email}`, "Email") : "",
     ].join(""),
     footer: `Sent automatically when a payment is verified at
       <a href="${SITE_URL}" style="${link}">happyhenspoultry.com</a>.`,
@@ -633,13 +637,13 @@ function buildVerifiedTeamText(p: OrderTokenPayload, verifiedAt: string) {
     "A team member marked this bank transfer as verified. The customer has",
     `been sent a confirmation. Please schedule delivery for ${formatDeliveryDate(p.deliveryDate)}.`,
     "",
-    `Product:       ${p.product}`,
+    `Order:         ${p.product}`,
     `Delivery date: ${formatDeliveryDate(p.deliveryDate)}`,
     "Payment:       Bank transfer (paid)",
     "",
     `Name:      ${p.name}`,
     `Telephone: ${p.phone}`,
-    `Email:     ${p.email}`,
+    `Email:     ${p.email || "not given"}`,
     `City:      ${p.city}`,
     `Address:   ${p.address}`,
     "",
@@ -703,7 +707,7 @@ export async function sendContactEnquiry(
   const team = await resend.emails.send({
     from: FROM,
     to: CONTACT_RECIPIENTS,
-    replyTo: email,
+    replyTo: email || undefined,
     subject: `New order ${ref}: ${product} · ${name} · ${city}`,
     text: buildTeamText(enquiry, ctx),
     html: buildTeamHtml(enquiry, ctx),
@@ -712,6 +716,9 @@ export async function sendContactEnquiry(
   if (team.error) {
     throw new Error(`Resend: ${team.error.name} – ${team.error.message}`);
   }
+
+  // Email is optional on the form; without one the team follows up by phone.
+  if (!email) return ref;
 
   const customer = await resend.emails.send({
     from: FROM,
@@ -742,22 +749,25 @@ export async function sendPaymentVerifiedEmail(p: OrderTokenPayload) {
   const verifiedAt = formatReceivedAt(new Date());
   const date = formatDeliveryDate(p.deliveryDate);
 
-  const customer = await resend.emails.send({
-    from: FROM,
-    to: [p.email],
-    replyTo: CONTACT.email,
-    subject: `Payment verified · Order ${p.ref} confirmed for ${date}`,
-    text: buildVerifiedText(p, verifiedAt),
-    html: buildVerifiedHtml(p, verifiedAt),
-  });
-  if (customer.error) {
-    throw new Error(`Resend: ${customer.error.name} – ${customer.error.message}`);
+  // Customers who left no email are told by phone / WhatsApp instead.
+  if (p.email) {
+    const customer = await resend.emails.send({
+      from: FROM,
+      to: [p.email],
+      replyTo: CONTACT.email,
+      subject: `Payment verified · Order ${p.ref} confirmed for ${date}`,
+      text: buildVerifiedText(p, verifiedAt),
+      html: buildVerifiedHtml(p, verifiedAt),
+    });
+    if (customer.error) {
+      throw new Error(`Resend: ${customer.error.name} – ${customer.error.message}`);
+    }
   }
 
   const team = await resend.emails.send({
     from: FROM,
     to: CONTACT_RECIPIENTS,
-    replyTo: p.email,
+    replyTo: p.email || undefined,
     subject: `Payment verified ${p.ref}: ${p.product} · ${p.name} · deliver ${date}`,
     text: buildVerifiedTeamText(p, verifiedAt),
     html: buildVerifiedTeamHtml(p, verifiedAt),

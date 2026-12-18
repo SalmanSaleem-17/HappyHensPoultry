@@ -90,7 +90,7 @@ export default function Navbar() {
           <Link
             href="/"
             className="flex items-center gap-2.5"
-            aria-label="Happy Hens Poultry — Home"
+            aria-label="Happy Hens Poultry Farm — Home"
           >
             <div className="w-10 h-10 flex items-center justify-center overflow-hidden">
               <Image

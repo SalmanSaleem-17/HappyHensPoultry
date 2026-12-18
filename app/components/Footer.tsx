@@ -76,6 +76,7 @@ export default function Footer() {
               More
             </h4>
             <ul className="space-y-2.5 sm:space-y-3 text-foreground/75 text-[14px]">
+              <li><Link href="/eggs#achaar" className="hover:text-accent transition-colors">Achaar (Pickle)</Link></li>
               <li><Link href="/eggs#why-different" className="hover:text-accent transition-colors">Why Different</Link></li>
               <li><Link href="/eggs#insights" className="hover:text-accent transition-colors">Insights</Link></li>
               <li><Link href="/about#breed" className="hover:text-accent transition-colors">The Breed</Link></li>
@@ -123,7 +124,7 @@ export default function Footer() {
         <div className="py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] sm:text-[13px] text-muted">
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-5">
             <p>
-              &copy; {new Date().getFullYear()} Happy Hens Poultry · All
+              &copy; {new Date().getFullYear()} Happy Hens Poultry Farm · All
               rights reserved
             </p>
             <div className="inline-flex items-center gap-2.5">

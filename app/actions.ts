@@ -14,7 +14,13 @@ import {
   RECEIPT_TYPES,
   todayInPakistan,
   type PaymentMethod,
-  type Product,
+  MAX_QUANTITY,
+  deliveryProblem,
+  describeOrder,
+  formatPKR,
+  orderTotal,
+  qtyField,
+  type OrderItems,
 } from "../lib/order";
 
 export type FormState = {
@@ -42,20 +48,20 @@ export async function submitContact(
   const email = field(formData, "email");
   const city = field(formData, "city");
   const address = field(formData, "address");
-  const product = field(formData, "product");
   const deliveryDate = field(formData, "deliveryDate");
   const notes = field(formData, "notes");
   const payment = field(formData, "payment");
 
-  if (!name || !phone || !email || !city || !address) {
+  if (!name || !phone || !city || !address) {
     return {
       status: "error",
       message:
-        "Please fill in your name, telephone, email, city and delivery address.",
+        "Please fill in your name, mobile number, city and delivery address.",
     };
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  // Email is optional; when given it must look right.
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { status: "error", message: "That email doesn't look right." };
   }
 
@@ -67,8 +73,29 @@ export async function submitContact(
     return { status: "error", message: "Please choose your city from the list." };
   }
 
-  if (!(PRODUCTS as readonly string[]).includes(product)) {
-    return { status: "error", message: "Please choose a product pack." };
+  const items: OrderItems = {};
+  for (const p of PRODUCTS) {
+    const raw = field(formData, qtyField(p));
+    if (!raw) continue;
+    const n = Number(raw);
+    if (!/^\d+$/.test(raw) || n > MAX_QUANTITY) {
+      return {
+        status: "error",
+        message: `Please enter a quantity between 0 and ${MAX_QUANTITY} for ${p}.`,
+      };
+    }
+    if (n > 0) items[p] = n;
+  }
+  if (Object.keys(items).length === 0) {
+    return {
+      status: "error",
+      message: "Please add at least one item (eggs or achaar) to your order.",
+    };
+  }
+
+  const deliveryError = deliveryProblem(city, items);
+  if (deliveryError) {
+    return { status: "error", message: deliveryError };
   }
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(deliveryDate)) {
@@ -128,7 +155,7 @@ export async function submitContact(
         email,
         city,
         address,
-        product: product as Product,
+        product: `${describeOrder(items)} (est. ${formatPKR(orderTotal(items))})`,
         deliveryDate,
         notes,
         payment: payment as PaymentMethod,
@@ -140,13 +167,15 @@ export async function submitContact(
     return {
       status: "error",
       message:
-        "Sorry, we couldn't send your order right now. Please try again or WhatsApp us at +92 329 7189 007.",
+        "Sorry, we couldn't send your order right now. Please try again or WhatsApp us at +92 321 7337 443.",
     };
   }
 
   return {
     status: "success",
-    message: `Thank you! Your order request ${ref} has been received and a confirmation is on its way to ${email}. We'll confirm pricing and your delivery slot within one business day.`,
+    message: email
+      ? `Thank you! Your order request ${ref} has been received and a confirmation is on its way to ${email}. We'll confirm pricing and your delivery slot within one business day.`
+      : `Thank you! Your order request ${ref} has been received. We'll call or WhatsApp you on ${phone} within one business day to confirm pricing and your delivery slot.`,
   };
 }
 
@@ -184,7 +213,9 @@ export async function confirmPaymentVerified(
 
   return {
     status: "success",
-    message: `Payment for order ${result.payload.ref} marked as verified. ${result.payload.name} has been emailed at ${result.payload.email}, and the team has been notified.`,
+    message: result.payload.email
+      ? `Payment for order ${result.payload.ref} marked as verified. ${result.payload.name} has been emailed at ${result.payload.email}, and the team has been notified.`
+      : `Payment for order ${result.payload.ref} marked as verified and the team has been notified. ${result.payload.name} gave no email address, so let them know on ${result.payload.phone}.`,
   };
 }
 

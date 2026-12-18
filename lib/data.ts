@@ -1,3 +1,5 @@
+import { PRICES, formatPKR } from "./order";
+
 export const IMG = {
   packaging:
     "https://res.cloudinary.com/dw6svuzvy/image/upload/v1779476573/packing_nzgmlo.png",
@@ -35,9 +37,10 @@ export const CONTACT = {
   address: ["Islamia Park,", "Lahore, Pakistan"],
   farm: ["140 KM, Bahria Town,", "Lahore, Pakistan"],
   hours: "Mon – Sat · 8 AM – 6 PM",
-  whatsapp: "https://wa.me/923297189007",
-  facebook: "https://www.facebook.com/share/1NHEQuf74x/",
-  instagram: "https://www.instagram.com/happyhenspoultryy",
+  whatsapp: "https://wa.me/923217337443",
+  whatsappDisplay: "+92 321 7337 443",
+  facebook: "https://www.facebook.com/happyhenspoultryfarm/",
+  instagram: "https://www.instagram.com/happyhenspoultryfarm/",
 };
 
 export type IconKind = "shed" | "leaf" | "sun" | "drop" | "shield" | "truck";
@@ -81,7 +84,7 @@ export const FEATURES: {
   {
     n: "06",
     title: "Farm-fresh delivery",
-    body: "Local in Jhang Sadar & Lahore for any order. Other cities ship on bulk orders of 3+ trays.",
+    body: "Lahore for any order size. Other cities only on orders of more than 6 trays.",
     icon: "truck",
   },
 ];
@@ -108,7 +111,7 @@ export const PROCESS = [
   {
     n: "04",
     title: "To your door",
-    body: "Sorted, candled, packed in trays — delivered fresh locally in Jhang Sadar & Lahore, or shipped on bulk orders.",
+    body: "Sorted, candled, packed in trays — delivered fresh across Lahore, or to other cities on orders of more than 6 trays.",
     image: IMG.packaging,
   },
 ];
@@ -138,22 +141,22 @@ export const REVIEWS = [
 // Re-export the summary array for previews and the blog index.
 export { BLOG } from "../utils/blogData";
 
-// Two-tier delivery model:
-//  - LOCAL  → Jhang Sadar + Lahore, any order size
-//  - BULK   → orders of 3 trays or more ship to other cities on request
+// Two-tier delivery model (enforced in the order form by lib/order.ts → deliveryProblem):
+//  - LOCAL  → Lahore only, any order size
+//  - BULK   → more than 6 trays ship to other cities
 export const DELIVERY = {
   local: {
     label: "Local delivery",
     minOrder: "Any order size",
-    cities: ["Jhang Sadar", "Lahore"],
-    note: "Same-day or next-day to your door across Punjab.",
+    cities: ["Lahore"],
+    note: "Same-day or next-day to your door anywhere in Lahore.",
   },
   bulk: {
     label: "Bulk delivery",
-    minTrays: 3,
-    minOrder: "3 trays or more",
-    cities: ["Faisalabad", "Islamabad", "Rawalpindi", "Karachi", "Multan"],
-    note: "Available on bulk orders — other cities on request.",
+    badge: "7+ trays",
+    minOrder: "More than 6 trays",
+    cities: ["Jhang Sadar", "Faisalabad", "Islamabad", "Rawalpindi", "Karachi", "Multan"],
+    note: "Outside Lahore we deliver only on orders of more than 6 trays (30 eggs each).",
   },
 } as const;
 
@@ -176,7 +179,8 @@ export const PRODUCTS = [
   {
     name: "Half Dozen",
     count: "6 eggs",
-    price: "PKR 250",
+    orderName: "6 Eggs Pack",
+    price: formatPKR(PRICES["6 Eggs Pack"]),
     desc: "Perfect for trying us out or for a small household.",
     popular: false,
     imageClosed:
@@ -187,7 +191,8 @@ export const PRODUCTS = [
   {
     name: "Dozen Tray",
     count: "12 eggs",
-    price: "PKR 500",
+    orderName: "12 Eggs Pack",
+    price: formatPKR(PRICES["12 Eggs Pack"]),
     desc: "Our most popular size — ideal for a week of breakfasts.",
     popular: true,
     imageClosed:
@@ -198,7 +203,8 @@ export const PRODUCTS = [
   {
     name: "Family Pack",
     count: "30 eggs",
-    price: "PKR 1200",
+    orderName: "30 Eggs Tray",
+    price: formatPKR(PRICES["30 Eggs Tray"]),
     desc: "Bulk pricing for big families and serious egg lovers.",
     popular: false,
     imageClosed:
@@ -305,3 +311,31 @@ export const INSIGHTS: {
   { value: "1/3", label: "Less cholesterol", kind: "less" },
   { value: "1/4", label: "Less saturated fat", kind: "less" },
 ];
+
+// Achaar (pickle) — one product sold in three jar sizes.
+// Prices come from lib/order.ts → CATALOG.
+export const ACHAAR = {
+  name: "Mixed Crushed Pickle",
+  localName: "Mix Crushed Desi Achaar",
+  desc: "Our homemade mixed crushed achaar, made in small batches from a traditional recipe. Raw mango, green chillies, carrot, garlic and curry leaves, crushed with homemade spices and cured in cold-pressed mustard oil.",
+  ingredients: [
+    "Mango",
+    "Green Chillies",
+    "Carrot",
+    "Garlic",
+    "Curry Leaves",
+    "Cold-Pressed Mustard Oil",
+    "Homemade Spices",
+  ],
+  badges: ["100% Natural Ingredients", "No Preservatives", "Traditional Recipe"],
+  images: [
+    { src: "/achaar/achaar-jar-front.webp", alt: "Mix Crushed Desi Achaar jar, front label" },
+    { src: "/achaar/achaar-jar-spoon.webp", alt: "Spoonful of mixed crushed achaar beside the jar" },
+    { src: "/achaar/achaar-jar-lid.webp", alt: "Happy Hens Poultry Farm achaar jar lid" },
+  ],
+  sizes: [
+    { label: "325 g", price: formatPKR(PRICES["Mixed Crushed Pickle 325g Jar"]), orderName: "Mixed Crushed Pickle 325g Jar" },
+    { label: "500 g", price: formatPKR(PRICES["Mixed Crushed Pickle 500g Jar"]), orderName: "Mixed Crushed Pickle 500g Jar" },
+    { label: "1000 g", price: formatPKR(PRICES["Mixed Crushed Pickle 1000g Jar"]), orderName: "Mixed Crushed Pickle 1000g Jar" },
+  ],
+} as const;

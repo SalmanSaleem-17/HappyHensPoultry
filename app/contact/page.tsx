@@ -1,104 +1,154 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import ContactForm from "../components/ContactForm";
-import {
-  ContactInfo,
-  SocialLink,
-  SOCIAL_ICONS,
-} from "../components/helpers";
-import { CONTACT } from "../../lib/data";
+import { ACHAAR, CONTACT, IMG } from "../../lib/data";
 
 export const metadata: Metadata = {
-  title: "Contact — Happy Hens Poultry",
+  title: "Contact — Happy Hens Poultry Farm",
   description:
-    "Order Happy Hens free-range eggs across Pakistan. Phone, WhatsApp, email — or just say hi. We reply within one business day.",
+    "Order Happy Hens free-range eggs and desi achaar, delivered to your door in Lahore. Call, WhatsApp or send an order request — we reply within one business day.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) {
+  // "Order this size / jar" buttons link here with ?product=<name>.
+  const { product } = await searchParams;
+  const initialProduct = typeof product === "string" ? product : undefined;
+
   return (
-    <section className="relative pt-8 sm:pt-12 lg:pt-16 pb-16 sm:pb-20 lg:pb-24 bg-surface overflow-hidden">
-      <div className="absolute -top-20 -right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-20 -left-20 w-96 h-96 bg-highlight/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="relative max-w-350 mx-auto px-5 sm:px-8 lg:px-12">
-        {/* Compact header — same row as the grid on lg+ */}
-        <div className="grid lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-start">
-          {/* LEFT — header + info */}
-          <aside className="lg:col-span-5 xl:col-span-4">
-            <div className="text-[10px] uppercase tracking-[0.28em] text-accent font-semibold mb-4 sm:mb-5">
-              ✦ Contact
-            </div>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-medium text-foreground leading-[1.05] tracking-tight text-balance">
-              Place an order or{" "}
-              <span className="italic text-accent">just say hi.</span>
+    <section className="relative pt-10 sm:pt-14 lg:pt-16 pb-16 sm:pb-20 lg:pb-24 bg-background">
+      <div className="max-w-350 mx-auto px-5 sm:px-8 lg:px-12">
+        {/*
+          Mobile order: heading → form → photo & contact card.
+          Desktop: heading, photo and card on the left; the form spans the right.
+        */}
+        <div className="grid lg:grid-cols-12 lg:grid-rows-[auto_1fr] gap-8 sm:gap-10 lg:gap-x-10 xl:gap-x-14 lg:gap-y-8 items-start">
+          <div className="lg:col-span-5 xl:col-span-4 lg:row-start-1 lg:pt-10">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[2.75rem] xl:text-[3.25rem] font-medium text-foreground leading-[1.08] tracking-tight">
+              <span className="whitespace-nowrap">From our farm</span>
+              <br />
+              <span className="italic">
+                to <span className="text-accent">your door</span>
+              </span>
             </h1>
-            <p className="mt-4 sm:mt-6 text-sm sm:text-base text-muted leading-relaxed max-w-md">
-              Whether you want trays for your home, your café, or your shop —
-              we&apos;d love to hear from you. We typically reply within one
-              business day.
-            </p>
+          </div>
 
-            <div className="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-1 gap-5 sm:gap-6">
-              <ContactInfo label="Phone">
-                <a
-                  href={`tel:${CONTACT.phone1Raw}`}
-                  className="hover:text-accent transition-colors block"
-                >
-                  {CONTACT.phone1}
-                </a>
-                <a
-                  href={`tel:${CONTACT.phone2Raw}`}
-                  className="hover:text-accent transition-colors block"
-                >
-                  {CONTACT.phone2}
-                </a>
-              </ContactInfo>
-              <ContactInfo label="Email">
-                <a
-                  href={`mailto:${CONTACT.email}`}
-                  className="hover:text-accent transition-colors break-all"
-                >
-                  {CONTACT.email}
-                </a>
-              </ContactInfo>
-              <ContactInfo label="Farm">
-                {CONTACT.farm[0]}
-                <br />
-                {CONTACT.farm[1]}
-              </ContactInfo>
-              <ContactInfo label="Hours">{CONTACT.hours}</ContactInfo>
+          <div className="lg:col-span-7 xl:col-span-8 lg:col-start-6 xl:col-start-5 lg:row-start-1 lg:row-span-2">
+            <ContactForm key={initialProduct ?? ""} initialProduct={initialProduct} />
+          </div>
+
+          <aside className="lg:col-span-5 xl:col-span-4 lg:row-start-2 space-y-6 sm:space-y-8">
+            {/* Eggs photo with the achaar jar tucked into the corner */}
+            <div className="relative">
+              <div className="relative aspect-4/5 sm:aspect-4/3 lg:aspect-4/5 rounded-2xl overflow-hidden border border-border bg-surface-2">
+                <Image
+                  src={IMG.eggsTray}
+                  alt="Fresh free-range brown eggs in a tray"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <div className="absolute -bottom-4 right-4 sm:right-6 w-28 sm:w-32 aspect-square rounded-xl overflow-hidden border-4 border-background shadow-lg bg-surface-2">
+                <Image
+                  src={ACHAAR.images[1].src}
+                  alt={ACHAAR.images[1].alt}
+                  fill
+                  sizes="128px"
+                  className="object-cover"
+                />
+              </div>
             </div>
 
-            <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-border flex items-center justify-between gap-4">
-              <div className="text-[10px] uppercase tracking-[0.22em] text-muted font-semibold">
-                Follow us
-              </div>
-              <div className="flex items-center gap-2">
-                <SocialLink href={CONTACT.whatsapp} label="WhatsApp">
-                  {SOCIAL_ICONS.whatsapp}
-                </SocialLink>
-                <SocialLink href={CONTACT.facebook} label="Facebook">
-                  {SOCIAL_ICONS.facebook}
-                </SocialLink>
-                <SocialLink href={CONTACT.instagram} label="Instagram">
-                  {SOCIAL_ICONS.instagram}
-                </SocialLink>
-              </div>
+            <div className="rounded-2xl border border-border bg-surface p-6 sm:p-7">
+              <h2 className="font-display text-3xl font-medium text-foreground">
+                Contact us
+              </h2>
+              <ul className="mt-5 divide-y divide-border">
+                <ContactRow icon={<PhoneIcon />} href={`tel:${CONTACT.phone2Raw}`}>
+                  {CONTACT.phone2}
+                </ContactRow>
+                <ContactRow icon={<MailIcon />} href={`mailto:${CONTACT.email}`}>
+                  <span className="[overflow-wrap:anywhere]">{CONTACT.email}</span>
+                </ContactRow>
+                <ContactRow icon={<ClockIcon />}>{CONTACT.hours}</ContactRow>
+              </ul>
             </div>
           </aside>
-
-          {/* RIGHT — form */}
-          <div className="lg:col-span-7 xl:col-span-8 bg-background border border-border p-6 sm:p-9 lg:p-12">
-            <h2 className="font-display text-2xl sm:text-3xl font-medium text-foreground mb-2">
-              Send us a message
-            </h2>
-            <p className="text-muted mb-7 sm:mb-9 text-sm sm:text-[15px]">
-              Fill in your details and we&apos;ll get back to you with
-              pricing, delivery options, and the next dispatch slot.
-            </p>
-            <ContactForm />
-          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function ContactRow({
+  icon,
+  href,
+  children,
+}: {
+  icon: React.ReactNode;
+  href?: string;
+  children: React.ReactNode;
+}) {
+  const body = (
+    <>
+      <span className="shrink-0 w-11 h-11 rounded-full bg-accent-soft text-accent flex items-center justify-center">
+        {icon}
+      </span>
+      <span className="min-w-0 text-[15px] text-foreground">{children}</span>
+    </>
+  );
+  return (
+    <li className="py-3.5 first:pt-0 last:pb-0">
+      {href ? (
+        <a href={href} className="flex items-center gap-4 hover:text-accent transition-colors group">
+          {body}
+        </a>
+      ) : (
+        <div className="flex items-center gap-4">{body}</div>
+      )}
+    </li>
+  );
+}
+
+const iconProps = {
+  width: 18,
+  height: 18,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+};
+
+function PhoneIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.37 1.9.72 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.35 1.85.59 2.81.72a2 2 0 011.72 2z" />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg {...iconProps}>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="M22 6l-10 7L2 6" />
+    </svg>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <svg {...iconProps}>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </svg>
   );
 }

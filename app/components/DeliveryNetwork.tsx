@@ -28,9 +28,9 @@ export default function DeliveryNetwork({
               Delivery network
             </div>
             <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-medium text-foreground leading-tight text-balance">
-              Local in Punjab —{" "}
+              Lahore at your door —{" "}
               <span className="italic text-accent">
-                nationwide on bulk orders.
+                other cities on bulk orders.
               </span>
             </h3>
             <p className="mt-3 text-muted text-sm sm:text-base">
@@ -76,7 +76,7 @@ export default function DeliveryNetwork({
             <div className="text-[10px] uppercase tracking-[0.22em] text-highlight font-semibold mb-2 flex items-center gap-1.5">
               {DELIVERY.bulk.label}
               <span className="text-muted normal-case tracking-normal">
-                · {DELIVERY.bulk.minTrays}+ trays
+                · {DELIVERY.bulk.badge}
               </span>
             </div>
             <div className="font-display text-xl sm:text-2xl text-foreground leading-snug">

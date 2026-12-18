@@ -11,10 +11,11 @@ import {
   INSIGHTS,
 } from "../../lib/data";
 import DeliveryNetwork from "../components/DeliveryNetwork";
+import AchaarShowcase from "../components/AchaarShowcase";
 import CertificationPanel from "../components/CertificationPanel";
 
 export const metadata: Metadata = {
-  title: "Our Eggs — Happy Hens Poultry",
+  title: "Our Eggs — Happy Hens Poultry Farm",
   description:
     "Free-range organic eggs from Lohmann Brown & Black hens — Half Dozen, Dozen, and Family Pack. Naturally rich in Vitamin D, Omega-3 and protein.",
 };
@@ -68,7 +69,7 @@ export default function EggsPage() {
                     {p.desc}
                   </p>
                   <Link
-                    href="/contact"
+                    href={`/contact?product=${encodeURIComponent(p.orderName)}`}
                     className="mt-6 sm:mt-7 inline-flex items-center gap-2 font-medium text-sm text-foreground hover:text-accent transition-colors group/link"
                   >
                     Order this size
@@ -85,6 +86,25 @@ export default function EggsPage() {
           <div className="mt-14 sm:mt-16 lg:mt-20">
             <DeliveryNetwork />
           </div>
+        </div>
+      </section>
+
+      {/* ACHAAR — pickle, one product in three jar sizes */}
+      <section
+        id="achaar"
+        className="py-20 sm:py-28 lg:py-32 bg-background border-b border-border scroll-mt-20"
+      >
+        <div className="max-w-350 mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="max-w-2xl mb-10 sm:mb-14 lg:mb-16 pb-6 border-b border-border">
+            <div className="text-[10px] uppercase tracking-[0.28em] text-muted font-semibold mb-3 sm:mb-4">
+              ✦ From our kitchen
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-medium text-foreground leading-[1.08] tracking-tight text-balance">
+              Desi achaar,{" "}
+              <span className="italic text-accent">made the old way.</span>
+            </h2>
+          </div>
+          <AchaarShowcase />
         </div>
       </section>
 

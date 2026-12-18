@@ -3,7 +3,7 @@ import { BLOG } from "../../lib/data";
 import BlogList from "./BlogList";
 
 export const metadata: Metadata = {
-  title: "Blog — Happy Hens Poultry",
+  title: "Blog — Happy Hens Poultry Farm",
   description:
     "Stories and field notes from our Jhang Sadar farm — nutrition science, daily packing, and life with our Lohmann hens.",
 };

@@ -75,7 +75,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "quote",
         text: "Brown eggs aren’t warmer than white. The color has nothing to do with heat. This is a myth, not a fact.",
-        cite: "Happy Hens Poultry — printed on every carton",
+        cite: "Happy Hens Poultry Farm — printed on every carton",
       },
       {
         type: "heading",
@@ -138,7 +138,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
       {
         type: "paragraph",
-        text: "Local delivery in Jhang Sadar &amp; Lahore — any order size. Order 3 trays or more and we ship to Faisalabad, Islamabad, Rawalpindi, Karachi, Multan and beyond. WhatsApp us, the eggs land at your door, the paratha skillet does the rest.",
+        text: "Delivery across Lahore for any order size. Order more than 6 trays and we deliver to Jhang, Faisalabad, Islamabad, Rawalpindi, Karachi, Multan and beyond. WhatsApp us, the eggs land at your door, the paratha skillet does the rest.",
       },
       {
         type: "quote",
@@ -279,7 +279,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: "quote",
         text: "One egg. Endless benefits. Naturally.",
-        cite: "Happy Hens Poultry",
+        cite: "Happy Hens Poultry Farm",
       },
     ],
   },

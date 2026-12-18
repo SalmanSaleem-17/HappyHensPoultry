@@ -3,6 +3,7 @@ import Link from "next/link";
 import Hero from "./components/Hero";
 import ProductFlipImage from "./components/ProductFlipImage";
 import DeliveryNetwork from "./components/DeliveryNetwork";
+import AchaarShowcase from "./components/AchaarShowcase";
 import { SectionHeader } from "./components/helpers";
 import {
   IMG,
@@ -37,7 +38,7 @@ export default function Home() {
           <div className="mt-10 sm:mt-12 flex items-center justify-center gap-3">
             <span className="w-10 sm:w-12 h-px bg-border-strong"></span>
             <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-muted font-medium">
-              Happy Hens Farms · Jhang Sadar
+              Happy Hens Poultry Farm · Jhang Sadar
             </span>
             <span className="w-10 sm:w-12 h-px bg-border-strong"></span>
           </div>
@@ -104,7 +105,7 @@ export default function Home() {
                     {p.desc}
                   </p>
                   <Link
-                    href="/contact"
+                    href={`/contact?product=${encodeURIComponent(p.orderName)}`}
                     className="mt-6 sm:mt-7 inline-flex items-center gap-2 font-medium text-sm text-foreground hover:text-accent transition-colors group/link"
                   >
                     Order this size
@@ -124,7 +125,26 @@ export default function Home() {
         </div>
       </section>
 
-            {/* CLOSING CTA */}
+      {/* ACHAAR — pickle, one product in three jar sizes */}
+      <section
+        id="achaar"
+        className="py-20 sm:py-28 lg:py-32 bg-surface border-y border-border scroll-mt-20"
+      >
+        <div className="max-w-350 mx-auto px-5 sm:px-8 lg:px-12">
+          <div className="max-w-2xl mb-10 sm:mb-14 lg:mb-16 pb-6 border-b border-border">
+            <div className="text-[10px] uppercase tracking-[0.28em] text-muted font-semibold mb-3 sm:mb-4">
+              ✦ From our kitchen
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-medium text-foreground leading-[1.08] tracking-tight text-balance">
+              Desi achaar,{" "}
+              <span className="italic text-accent">made the old way.</span>
+            </h2>
+          </div>
+          <AchaarShowcase />
+        </div>
+      </section>
+
+      {/* CLOSING CTA */}
       <section className="py-20 sm:py-28 lg:py-32 bg-accent text-surface">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center">
           <div className="text-[10px] uppercase tracking-[0.28em] text-highlight font-semibold mb-6">

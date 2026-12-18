@@ -5,7 +5,7 @@ import { verifyOrderToken } from "../../../lib/verify-token";
 import VerifyPaymentForm from "./VerifyPaymentForm";
 
 export const metadata: Metadata = {
-  title: "Verify payment — Happy Hens Poultry",
+  title: "Verify payment — Happy Hens Poultry Farm",
   robots: { index: false, follow: false },
 };
 
@@ -61,9 +61,9 @@ export default async function VerifyPaymentPage({
             <dl className="grid sm:grid-cols-2 gap-x-8 gap-y-4 text-[15px] border-t border-border pt-5">
               <Row label="Customer">{result.payload.name}</Row>
               <Row label="Telephone">{result.payload.phone}</Row>
-              <Row label="Email">{result.payload.email}</Row>
+              <Row label="Email">{result.payload.email || "Not given"}</Row>
               <Row label="City">{result.payload.city}</Row>
-              <Row label="Product">{result.payload.product}</Row>
+              <Row label="Order">{result.payload.product}</Row>
               <Row label="Delivery date">
                 {formatDeliveryDate(result.payload.deliveryDate)}
               </Row>

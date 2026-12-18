@@ -19,7 +19,7 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title:
-    "Happy Hens Poultry — Organic Free Range Eggs from Jhang Sadar, Pakistan",
+    "Happy Hens Poultry Farm — Organic Free Range Eggs from Jhang Sadar, Pakistan",
   description:
     "Pakistan's pioneer in free-range egg production. We raise Lohmann Brown & Black hens in open sheds at our Jhang Sadar farm — for eggs naturally rich in Vitamin D and Omega-3.",
   keywords: [
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "farm fresh eggs",
   ],
   openGraph: {
-    title: "Happy Hens Poultry — Organic Free Range Eggs",
+    title: "Happy Hens Poultry Farm — Organic Free Range Eggs",
     description:
       "Tasty, naturally enriched eggs from happy, free-roaming Lohmann hens at our Jhang Sadar farm.",
     type: "website",

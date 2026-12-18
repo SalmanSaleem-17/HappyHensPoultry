@@ -5,7 +5,7 @@ import { SectionHeader, FeatureIcon } from "../components/helpers";
 import { IMG, BREED_FACTS, FEATURES, PROCESS } from "../../lib/data";
 
 export const metadata: Metadata = {
-  title: "Our Story — Happy Hens Poultry",
+  title: "Our Story — Happy Hens Poultry Farm",
   description:
     "How a breakdown in Kashmir inspired Pakistan's pioneer in free-range eggs. Meet our Lohmann Brown & Black hens at our Jhang Sadar farm.",
 };
