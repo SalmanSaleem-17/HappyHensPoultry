@@ -1,13 +1,22 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { baseOpenGraph } from "../../lib/seo";
 import PageHero from "../components/PageHero";
 import { SectionHeader, FeatureIcon } from "../components/helpers";
 import { IMG, BREED_FACTS, FEATURES, PROCESS } from "../../lib/data";
 
 export const metadata: Metadata = {
-  title: "Our Story — Happy Hens Poultry Farm",
+  title: "Our Story — Pakistan's Free-Range Egg Farm",
   description:
-    "How a breakdown in Kashmir inspired Pakistan's pioneer in free-range eggs. Meet our Lohmann Brown & Black hens at our Jhang Sadar farm.",
+    "How a breakdown in Kashmir inspired Pakistan's pioneer in free-range eggs. Meet our Lohmann Brown & Black hens, raised in open sheds on organic feed at our Jhang Sadar farm.",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    ...baseOpenGraph,
+    url: "/about",
+    title: "Our Story | Happy Hens Poultry Farm",
+    description:
+      "How a breakdown in Kashmir inspired Pakistan's pioneer in free-range eggs.",
+  },
 };
 
 export default function AboutPage() {

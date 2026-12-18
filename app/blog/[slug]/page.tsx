@@ -9,6 +9,15 @@ import {
   type BlogBodyBlock,
 } from "../../../utils/blogData";
 
+import {
+  JsonLd,
+  SITE_NAME,
+  SITE_URL,
+  absUrl,
+  baseOpenGraph,
+  breadcrumbJsonLd,
+} from "../../../lib/seo";
+
 type Params = Promise<{ slug: string }>;
 
 export async function generateStaticParams() {
@@ -22,11 +31,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = getBlogPost(slug);
-  if (!post) return { title: "Article not found — Happy Hens" };
+  if (!post) return { title: "Article not found" };
   return {
-    title: `${post.title} — Happy Hens Blog`,
+    title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
+      siteName: baseOpenGraph.siteName,
+      locale: baseOpenGraph.locale,
+      url: `/blog/${post.slug}`,
       title: post.title,
       description: post.excerpt,
       images: [{ url: post.image }],
@@ -49,8 +62,30 @@ export default async function BlogPostPage({ params }: { params: Params }) {
     year: "numeric",
   });
 
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: [absUrl(post.image)],
+    datePublished: post.publishedAt,
+    dateModified: post.publishedAt,
+    author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    publisher: { "@id": `${SITE_URL}/#business` },
+    mainEntityOfPage: absUrl(`/blog/${post.slug}`),
+    inLanguage: "en-PK",
+  };
+
   return (
     <article>
+      <JsonLd data={articleJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ])}
+      />
       {/* TOP META + TITLE */}
       <section className="relative pt-8 sm:pt-12 lg:pt-16 pb-10 sm:pb-14 bg-background overflow-hidden">
         <div className="absolute -top-20 -right-20 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" />

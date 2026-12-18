@@ -1,12 +1,21 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { baseOpenGraph } from "../../lib/seo";
 import ContactForm from "../components/ContactForm";
 import { ACHAAR, CONTACT, IMG } from "../../lib/data";
 
 export const metadata: Metadata = {
-  title: "Contact — Happy Hens Poultry Farm",
+  title: "Order Eggs Online in Lahore — Home Delivery",
   description:
-    "Order Happy Hens free-range eggs and desi achaar, delivered to your door in Lahore. Call, WhatsApp or send an order request — we reply within one business day.",
+    `Order organic free-range eggs and homemade desi achaar online for home delivery in Lahore. Choose your trays and jars, pay cash on delivery or by bank transfer. Call or WhatsApp ${CONTACT.phone2}.`,
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    ...baseOpenGraph,
+    url: "/contact",
+    title: "Order Eggs Online in Lahore | Happy Hens Poultry Farm",
+    description:
+      "Organic free-range eggs and homemade desi achaar, delivered to your door in Lahore.",
+  },
 };
 
 export default async function ContactPage({
@@ -34,6 +43,10 @@ export default async function ContactPage({
                 to <span className="text-accent">your door</span>
               </span>
             </h1>
+            <p className="mt-4 sm:mt-5 text-muted text-base sm:text-lg leading-relaxed max-w-md">
+              Order organic free-range eggs and homemade desi achaar online —
+              delivered fresh anywhere in Lahore, usually the same or next day.
+            </p>
           </div>
 
           <div className="lg:col-span-7 xl:col-span-8 lg:col-start-6 xl:col-start-5 lg:row-start-1 lg:row-span-2">

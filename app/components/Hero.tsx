@@ -39,7 +39,7 @@ export default function Hero() {
                 <span className="relative inline-flex w-2 h-2 rounded-full bg-accent"></span>
               </span>
               <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] font-semibold text-accent whitespace-nowrap">
-                Organic Eggs · Open Poultry Farm
+                Organic Eggs · Delivered in Lahore
               </span>
             </div>
 
@@ -50,7 +50,7 @@ export default function Hero() {
 
             <div className="mt-3 sm:mt-4 inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-muted font-semibold">
               <span className="w-6 h-px bg-border-strong"></span>
-              Free Range · Pakistan
+              Free-Range Brown Eggs · Lahore
             </div>
 
             <p className="mt-4 sm:mt-5 text-base sm:text-lg text-muted max-w-md leading-relaxed text-pretty">
@@ -59,7 +59,8 @@ export default function Hero() {
                 Lohmann Brown &amp; Black
               </span>{" "}
               hens in open sheds — no cages, no artificial light. Just
-              sunshine, organic feed, and room to roam.
+              sunshine, organic feed, and room to roam. Farm-fresh organic
+              eggs, delivered to your door anywhere in Lahore.
             </p>
 
             <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-4 sm:gap-5">

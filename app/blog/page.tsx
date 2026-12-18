@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
+import { baseOpenGraph } from "../../lib/seo";
 import { BLOG } from "../../lib/data";
 import BlogList from "./BlogList";
 
 export const metadata: Metadata = {
-  title: "Blog — Happy Hens Poultry Farm",
+  title: "Egg Nutrition & Farm Blog",
   description:
-    "Stories and field notes from our Jhang Sadar farm — nutrition science, daily packing, and life with our Lohmann hens.",
+    "Why brown free-range eggs are better, egg protein and nutrition facts, recipes like anda paratha, and field notes from our farm — from Happy Hens Poultry Farm.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    ...baseOpenGraph,
+    url: "/blog",
+    title: "Egg Nutrition & Farm Blog | Happy Hens Poultry Farm",
+    description:
+      "Egg nutrition facts, recipes and field notes from our free-range farm.",
+  },
 };
 
 export default function BlogPage() {

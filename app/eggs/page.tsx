@@ -13,21 +13,38 @@ import {
 import DeliveryNetwork from "../components/DeliveryNetwork";
 import AchaarShowcase from "../components/AchaarShowcase";
 import CertificationPanel from "../components/CertificationPanel";
+import { PRICES, formatPKR } from "../../lib/order";
+import { JsonLd, baseOpenGraph, breadcrumbJsonLd, productsJsonLd } from "../../lib/seo";
 
 export const metadata: Metadata = {
-  title: "Our Eggs — Happy Hens Poultry Farm",
+  title: "Organic Egg Prices in Lahore — Trays, Dozens & Desi Achaar",
   description:
-    "Free-range organic eggs from Lohmann Brown & Black hens — Half Dozen, Dozen, and Family Pack. Naturally rich in Vitamin D, Omega-3 and protein.",
+    `Buy organic free-range brown eggs in Lahore: half dozen ${formatPKR(PRICES["6 Eggs Pack"])}, dozen ${formatPKR(PRICES["12 Eggs Pack"])}, 30-egg tray ${formatPKR(PRICES["30 Eggs Tray"])}. Lab-tested for Omega-3, Vitamin D and protein. Plus homemade mix crushed desi achaar. Home delivery across Lahore.`,
+  alternates: { canonical: "/eggs" },
+  openGraph: {
+    ...baseOpenGraph,
+    url: "/eggs",
+    title: "Organic Egg Prices in Lahore | Happy Hens Poultry Farm",
+    description:
+      "Half dozen, dozen or a 30-egg tray of free-range brown eggs — plus homemade desi achaar. Delivered fresh across Lahore.",
+  },
 };
 
 export default function EggsPage() {
   return (
     <>
+      <JsonLd data={productsJsonLd} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Our Eggs", path: "/eggs" },
+        ])}
+      />
       <PageHero
         eyebrow="No. 01 — Our Eggs"
         title="One product. Done with care."
         italicWord="Done with care."
-        intro="Half dozen, dozen, or family pack — every tray is hand-collected, candled, and sealed at our farm before it ships."
+        intro="Organic free-range brown eggs in half dozen, dozen and 30-egg tray packs — hand-collected, candled and sealed at our farm, then delivered fresh across Lahore."
       />
 
       {/* PRODUCTS */}

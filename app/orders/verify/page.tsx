@@ -5,7 +5,7 @@ import { verifyOrderToken } from "../../../lib/verify-token";
 import VerifyPaymentForm from "./VerifyPaymentForm";
 
 export const metadata: Metadata = {
-  title: "Verify payment — Happy Hens Poultry Farm",
+  title: "Verify payment",
   robots: { index: false, follow: false },
 };
 

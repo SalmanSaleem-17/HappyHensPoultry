@@ -317,7 +317,7 @@ export const INSIGHTS: {
 export const ACHAAR = {
   name: "Mixed Crushed Pickle",
   localName: "Mix Crushed Desi Achaar",
-  desc: "Our homemade mixed crushed achaar, made in small batches from a traditional recipe. Raw mango, green chillies, carrot, garlic and curry leaves, crushed with homemade spices and cured in cold-pressed mustard oil.",
+  desc: "Our homemade mix crushed desi achaar — a traditional mango pickle made in small batches with no preservatives. Raw mango, green chillies, carrot, garlic and curry leaves, crushed with homemade spices and cured in cold-pressed mustard oil.",
   ingredients: [
     "Mango",
     "Green Chillies",

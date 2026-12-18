@@ -5,6 +5,10 @@ import ProductFlipImage from "./components/ProductFlipImage";
 import DeliveryNetwork from "./components/DeliveryNetwork";
 import AchaarShowcase from "./components/AchaarShowcase";
 import { SectionHeader } from "./components/helpers";
+import Faq from "./components/Faq";
+import { CERTIFICATION } from "../lib/data";
+import { PRICES, formatPKR } from "../lib/order";
+import { JsonLd, LAHORE_AREAS, faqJsonLd, productsJsonLd } from "../lib/seo";
 import {
   IMG,
   PRODUCTS,
@@ -14,8 +18,13 @@ import {
 } from "../lib/data";
 
 export default function Home() {
+  const lab = (label: string) =>
+    CERTIFICATION.results.find((r) => r.label === label)!.value;
+
   return (
     <>
+      <JsonLd data={productsJsonLd} />
+      <JsonLd data={faqJsonLd} />
       <Hero />
 
       {/* Section divider */}
@@ -424,6 +433,80 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ABOUT OUR EGGS — descriptive copy for people (and search engines) looking for organic eggs in Lahore */}
+      <section
+        id="organic-eggs-lahore"
+        className="py-20 sm:py-28 lg:py-32 bg-surface border-y border-border"
+      >
+        <div className="max-w-350 mx-auto px-5 sm:px-8 lg:px-12 grid lg:grid-cols-12 gap-10 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="text-[10px] uppercase tracking-[0.28em] text-muted font-semibold mb-3 sm:mb-4">
+              ✦ Organic eggs in Lahore
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium text-foreground leading-[1.08] tracking-tight text-balance">
+              Farm-fresh, free-range eggs{" "}
+              <span className="italic text-accent">delivered across Lahore.</span>
+            </h2>
+          </div>
+          <div className="lg:col-span-7 space-y-5 text-muted text-base sm:text-lg leading-relaxed">
+            <p>
+              <strong className="text-foreground font-medium">Happy Hens Poultry Farm</strong>{" "}
+              brings organic, free-range brown eggs straight from our open sheds
+              to kitchens across Lahore. Our Lohmann Brown and Lohmann Black hens
+              roam freely, follow the sun instead of artificial light and eat
+              100% organic feed — no cages, no hormones and no antibiotics. You
+              can taste the difference: a strong shell, a deep golden yolk and a
+              clean, natural flavour.
+            </p>
+            <p>
+              Order a half dozen, a dozen or a full{" "}
+              <Link href="/eggs" className="text-accent underline underline-offset-4 hover:text-accent-hover">
+                30-egg tray
+              </Link>{" "}
+              for home delivery in {LAHORE_AREAS.slice(0, 6).join(", ")} and
+              every other part of Lahore. Prices start at{" "}
+              {formatPKR(PRICES["6 Eggs Pack"])}, and a tray of 30 eggs is{" "}
+              {formatPKR(PRICES["30 Eggs Tray"])}. Cafés, restaurants and shops
+              can order eggs in bulk, and we deliver orders of more than 6 trays
+              to other cities in Punjab and across Pakistan.
+            </p>
+            <p>
+              Every batch is backed by a{" "}
+              <Link href="/eggs#certification" className="text-accent underline underline-offset-4 hover:text-accent-hover">
+                PCSIR laboratory test
+              </Link>{" "}
+              from the Government of Pakistan: {lab("Protein")} g of protein,{" "}
+              {lab("Omega-3")} mg of Omega-3 and {lab("Vitamin D")} μg of Vitamin
+              D in every 100 g. Add a jar of our homemade{" "}
+              <Link href="/eggs#achaar" className="text-accent underline underline-offset-4 hover:text-accent-hover">
+                mix crushed desi achaar
+              </Link>{" "}
+              — raw mango, green chillies, carrot, garlic and curry leaves in
+              cold-pressed mustard oil — to the same order, then{" "}
+              <Link href="/contact" className="text-accent underline underline-offset-4 hover:text-accent-hover">
+                order online
+              </Link>{" "}
+              or WhatsApp us.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ — mirrored in FAQPage structured data above */}
+      <section id="faq" className="py-20 sm:py-28 lg:py-32 bg-background scroll-mt-20">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <div className="mb-10 sm:mb-12">
+            <div className="text-[10px] uppercase tracking-[0.28em] text-muted font-semibold mb-3 sm:mb-4">
+              ✦ Questions &amp; answers
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium text-foreground leading-[1.08] tracking-tight text-balance">
+              Ordering eggs &amp; achaar{" "}
+              <span className="italic text-accent">in Lahore.</span>
+            </h2>
+          </div>
+          <Faq />
+        </div>
+      </section>
     </>
   );
 }
